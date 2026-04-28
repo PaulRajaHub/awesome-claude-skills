@@ -14,6 +14,7 @@
   - [🤝 Collaboration \& Project Management](#-collaboration--project-management)
   - [🛡 Security \& Web Testing](#-security--web-testing)
   - [🔧 Utility \& Automation](#-utility--automation)
+  - [📰 Articles \& Blog Posts](#-articles--blog-posts)
   - [🗂️ Collections](#-collections)
   - [🤝 Contribution](#-contribution)
   - [📬 Contact](#-contact)
@@ -158,9 +159,49 @@ If you have suggestions, improvements, or new resources to add:
 
 1. Fork this repo
 2. Make your changes
-3. Submit a Pull Request
+3. Run the validation suite locally (see below)
+4. Submit a Pull Request
 
 You can also open an **Issue** 🐛 if you spot something that needs fixing.
+
+### Local validation
+
+Every entry must follow the schema `- [name](url) - description.` and every
+`##` section must be listed in the Table of Contents. CI enforces this via
+three jobs (Python validator, `markdownlint`, `markdown-link-check`). To
+reproduce CI locally:
+
+```bash
+# Structural checks (TOC sync, entry schema, duplicates, arXiv IDs)
+python scripts/validate_readme.py
+
+# Unit tests for the validator
+pytest -q
+
+# Lint Python code (PEP 8)
+flake8 scripts tests --max-line-length=88
+
+# Markdown lint and link check (require Node.js)
+npx markdownlint-cli2 "**/*.md"
+npx markdown-link-check README.md --config .markdown-link-check.json
+```
+
+### Python style
+
+All Python in this repository **must** follow [PEP 8](https://peps.python.org/pep-0008/):
+
+- 4-space indentation, no tabs
+- `snake_case` for functions and variables, `CamelCase` for classes,
+  `UPPER_SNAKE_CASE` for module-level constants
+- Lines ≤ 88 characters
+- Two blank lines between top-level definitions, one between methods
+- Module-level docstring (triple-quoted) at the top of every file
+- Imports grouped: stdlib, third-party, local — separated by blank lines
+- Type hints on public functions
+
+`flake8` runs in CI with `--max-line-length=88` and will fail the build on any
+violation. Configure your editor to format on save (e.g. `black` is
+PEP-8-compatible at line length 88).
 
 ## 📬 Contact
 
